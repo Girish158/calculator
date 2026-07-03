@@ -11,7 +11,7 @@ def write_to_journal():
     lines = []
 
     while True:
-        line = input("> ")
+        line = input("> ").strip()
 
         if line.lower() == "exit":
             break
@@ -24,17 +24,17 @@ def write_to_journal():
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    with open(JOURNAL_FILE, "a") as f:
-        f.write("\n==============================\n")
-        f.write(f"Date: {timestamp}\n")
-        f.write("==============================\n")
+    with open(JOURNAL_FILE, "a", encoding="utf-8") as file:
+        file.write("\n==============================\n")
+        file.write(f"Date: {timestamp}\n")
+        file.write("==============================\n")
 
         for line in lines:
-            f.write(line + "\n")
+            file.write(line + "\n")
 
-        f.write("\n")
+        file.write("\n")
 
-    print("Journal entry saved successfully.\n")
+    print("Journal entry saved successfully!\n")
 
 
 def read_journal():
@@ -42,13 +42,13 @@ def read_journal():
         print("\nNo journal entries found.\n")
         return
 
-    with open(JOURNAL_FILE, "r") as f:
-        content = f.read()
+    with open(JOURNAL_FILE, "r", encoding="utf-8") as file:
+        content = file.read()
 
     if content.strip() == "":
         print("\nNo journal entries found.\n")
     else:
-        print("\n===== YOUR JOURNAL =====\n")
+        print("\n===== YOUR JOURNAL =====")
         print(content)
 
 
@@ -59,7 +59,7 @@ def main():
         print("2. Read Journal Entries")
         print("3. Exit")
 
-        choice = input("Enter your choice (1/2/3): ")
+        choice = input("Enter your choice (1/2/3): ").strip()
 
         if choice == "1":
             write_to_journal()
